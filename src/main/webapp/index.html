@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Intelligent Power Consumption &amp; Theft Detection System</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/glass.css">
+  <style>
+    .hero-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 22px 60px;
+    }
+    .hero-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 22px;
+      margin-bottom: 34px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .hero-title {
+      font-size: clamp(2rem, 3.8vw, 3.1rem);
+      line-height: 1.12;
+      margin: 14px 0 18px;
+      background: linear-gradient(120deg, #ffffff 20%, #00e5ff 65%, #00ff9d 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    html[data-theme="light"] .hero-title {
+      background: linear-gradient(120deg, #0f172a 20%, #0284c7 65%, #059669 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 28px;
+    }
+    @media (max-width: 920px) {
+      .hero-grid, .feature-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-orbs"><span></span><span></span><span></span></div>
+
+  <div class="hero-wrap">
+    <nav class="glass-panel hero-nav">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div class="brand-logo"><i class="fa-solid fa-bolt"></i></div>
+        <div>
+          <div class="brand-title">SmartGrid AI</div>
+          <div class="brand-sub">Power &amp; Theft Detection</div>
+        </div>
+      </div>
+      <div class="toolbar">
+        <button id="themeToggleBtn" class="icon-btn" title="Toggle Theme"><i class="fa-solid fa-sun"></i></button>
+        <a href="login.html" class="btn">Sign In</a>
+        <a href="register.html" class="btn btn-primary">Register Customer</a>
+      </div>
+    </nav>
+
+    <div class="hero-grid">
+      <div class="glass-panel" style="padding:34px;">
+        <span class="pill pill-cyan"><span class="pulse-dot"></span> Academic Smart Grid Simulation Platform</span>
+        <h1 class="hero-title">Intelligent Power Consumption &amp; Theft Detection System</h1>
+        <p style="color:var(--text-secondary);font-size:1rem;margin-bottom:24px;">
+          Full-stack Java Servlet, JDBC, and MySQL platform featuring live simulated smart meter telemetry,
+          a 7-rule electricity theft detection engine, demonstration tariff billing, and role-based analytics dashboards.
+        </p>
+        <div class="toolbar">
+          <a href="login.html?tab=admin" class="btn btn-primary"><i class="fa-solid fa-shield-halved"></i> Admin Portal</a>
+          <a href="login.html?tab=customer" class="btn btn-neon"><i class="fa-solid fa-user"></i> Customer Portal</a>
+          <a href="register.html" class="btn"><i class="fa-solid fa-user-plus"></i> Create Account</a>
+        </div>
+      </div>
+
+      <div class="glass-panel" style="padding:26px;display:flex;flex-direction:column;gap:14px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="pill pill-green"><i class="fa-solid fa-microchip"></i> Simulation Architecture</span>
+          <span class="mono" style="font-size:0.78rem;color:var(--neon-cyan);">JAVA 11 • SERVLET • JDBC</span>
+        </div>
+        <div class="glass-card" style="padding:14px;">
+          <div style="font-size:0.78rem;color:var(--text-secondary);">7-Rule Theft Detection Engine</div>
+          <div style="font-weight:600;margin-top:4px;">Tamper, Sudden Drop, Spike, Zero-Draw &amp; Supply Mismatch</div>
+        </div>
+        <div class="glass-card" style="padding:14px;">
+          <div style="font-size:0.78rem;color:var(--text-secondary);">Polymorphic Smart Meter Hierarchy</div>
+          <div style="font-weight:600;margin-top:4px;">Residential (230V) • Commercial • Industrial (415V HT)</div>
+        </div>
+        <div class="glass-card" style="padding:14px;">
+          <div style="font-size:0.78rem;color:var(--text-secondary);">Automated Demo Billing &amp; Receipts</div>
+          <div style="font-weight:600;margin-top:4px;">Configurable Demo Tariffs, Taxes, Payments &amp; CSV Reports</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-grid">
+      <div class="glass-card">
+        <div class="kpi-icon" style="margin-bottom:12px;"><i class="fa-solid fa-wave-square"></i></div>
+        <h3 style="margin-bottom:8px;">Smart Meter Telemetry Simulator</h3>
+        <p style="font-size:0.88rem;color:var(--text-secondary);">
+          Generates live-updating simulated kWh, voltage, current, and fault scenarios persisted in MySQL without hardware.
+        </p>
+      </div>
+      <div class="glass-card">
+        <div class="kpi-icon" style="margin-bottom:12px;color:var(--neon-green);"><i class="fa-solid fa-radar"></i></div>
+        <h3 style="margin-bottom:8px;">Investigation Workflow</h3>
+        <p style="font-size:0.88rem;color:var(--text-secondary);">
+          Flags anomalies as Suspicious instead of auto-confirming, supporting Under Investigation, Confirmed, and Resolved states.
+        </p>
+      </div>
+      <div class="glass-card">
+        <div class="kpi-icon" style="margin-bottom:12px;color:var(--warn-amber);"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+        <h3 style="margin-bottom:8px;">Billing, Receipts &amp; Insights</h3>
+        <p style="font-size:0.88rem;color:var(--text-secondary);">
+          Provides customer self-service bill payments, downloadable receipts, peak-hour insights, and consumption forecasts.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/common.js"></script>
+  <script>
+    AppCommon.initThemeToggle();
+  </script>
+</body>
+</html>

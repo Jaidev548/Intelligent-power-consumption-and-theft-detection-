@@ -1,0 +1,23 @@
+# Maven build output
+target/
+*.war
+
+# Bundled local JDK
+oracleJdk-27/
+
+# Local database credentials (copy db.properties.example to db.properties)
+src/main/resources/db.properties
+
+# Compiled Java files & logs
+*.class
+*.log
+
+# IDE & OS files
+.vscode/
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.DS_Store
+Thumbs.db

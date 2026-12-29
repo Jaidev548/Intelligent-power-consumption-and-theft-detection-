@@ -1,0 +1,9 @@
+# MySQL 8 Database Configuration
+# Copy this file to db.properties, update db.password to match your local MySQL root password,
+# and run database/database.sql.
+# If MySQL is unreachable or authentication fails, the application automatically falls back
+# to an embedded H2 database in MySQL compatibility mode with seeded demonstration data.
+db.url=jdbc:mysql://localhost:3306/intelligent_power_system?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+db.username=root
+db.password=YOUR_MYSQL_PASSWORD
+db.h2.fallback=true

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Energy Portal | Intelligent Power System</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/glass.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="bg-orbs"><span></span><span></span><span></span></div>
+  <div id="globalLoader" class="loader-overlay"><div class="spinner-ring"></div></div>
+
+  <div class="app-shell">
+    <aside id="sidebar" class="glass-panel sidebar">
+      <div class="brand-box">
+        <div class="brand-logo"><i class="fa-solid fa-bolt"></i></div>
+        <div>
+          <div class="brand-title">SmartGrid AI</div>
+          <div class="brand-sub">Customer Portal</div>
+        </div>
+      </div>
+
+      <button class="nav-item active" data-view="overview"><i class="fa-solid fa-house"></i> Energy Overview</button>
+      <button class="nav-item" data-view="usage"><i class="fa-solid fa-chart-line"></i> Daily Usage History</button>
+      <button class="nav-item" data-view="billing"><i class="fa-solid fa-file-invoice-dollar"></i> Bills &amp; Receipts</button>
+      <button class="nav-item" data-view="alerts"><i class="fa-solid fa-bell"></i> Alerts &amp; Notifications</button>
+      <button class="nav-item" data-view="profile"><i class="fa-solid fa-user-gear"></i> Profile Settings</button>
+
+      <div class="sidebar-footer">
+        <div style="font-size:0.78rem;color:var(--text-secondary);padding:0 8px;">
+          <div id="custSidebarName" style="font-weight:600;color:var(--text-primary);">Customer</div>
+          <div id="custSidebarCode" class="mono" style="font-size:0.7rem;color:var(--neon-green);">CUST-0000</div>
+        </div>
+        <button class="nav-item" onclick="AppCommon.logout()"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="glass-panel topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div>
+            <h2 id="welcomeHeading" style="font-size:1.18rem;">Welcome back</h2>
+            <small style="color:var(--text-secondary);">Personal smart meter telemetry, bills &amp; energy insights</small>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn" onclick="CustomerApp.switchView('alerts')" title="Notifications">
+            <i class="fa-solid fa-bell"></i>
+            <span id="custNotifBadge" class="badge-count" style="display:none;">0</span>
+          </button>
+          <button id="themeToggleBtn" class="icon-btn" title="Toggle Theme"><i class="fa-solid fa-sun"></i></button>
+        </div>
+      </header>
+
+      <!-- OVERVIEW -->
+      <section id="view-overview" class="view-section active">
+        <div class="kpi-grid">
+          <div class="glass-card kpi-card">
+            <div class="kpi-header"><span class="kpi-label">Current Month Usage</span><div class="kpi-icon"><i class="fa-solid fa-bolt"></i></div></div>
+            <div class="kpi-value" id="cKpiCurMonth">0</div>
+            <div class="kpi-meta">Simulated kWh this billing cycle</div>
+          </div>
+          <div class="glass-card kpi-card">
+            <div class="kpi-header"><span class="kpi-label">Previous Month Usage</span><div class="kpi-icon"><i class="fa-solid fa-calendar-check"></i></div></div>
+            <div class="kpi-value" id="cKpiPrevMonth">0</div>
+            <div class="kpi-meta">Recorded prior month kWh</div>
+          </div>
+          <div class="glass-card kpi-card">
+            <div class="kpi-header"><span class="kpi-label">Estimated Current Bill</span><div class="kpi-icon" style="color:var(--warn-amber);"><i class="fa-solid fa-indian-rupee-sign"></i></div></div>
+            <div class="kpi-value" id="cKpiEstBill">Rs. 0</div>
+            <div class="kpi-meta">Estimate using Demonstration Tariff</div>
+          </div>
+          <div class="glass-card kpi-card">
+            <div class="kpi-header"><span class="kpi-label">Efficiency Score</span><div class="kpi-icon" style="color:var(--neon-green);"><i class="fa-solid fa-leaf"></i></div></div>
+            <div class="kpi-value" id="cKpiEfficiency">0/100</div>
+            <div class="kpi-meta" id="cKpiPeakMeta">Peak hour estimate: —</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="glass-panel" style="padding:20px;" id="custInfoCard"></div>
+          <div class="glass-panel" style="padding:20px;" id="meterInfoCard"></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="glass-panel" style="padding:20px;">
+            <div class="section-header"><h3>Monthly Consumption Trend</h3><span class="pill pill-cyan">kWh</span></div>
+            <div class="chart-box"><canvas id="custMonthlyChart"></canvas></div>
+          </div>
+          <div class="glass-panel" style="padding:20px;">
+            <div class="section-header"><h3>Daily Usage (Last 7 Days)</h3><span class="pill pill-green">SIMULATED DATA</span></div>
+            <div class="chart-box"><canvas id="custDailyChart"></canvas></div>
+          </div>
+        </div>
+
+        <div class="glass-panel" style="padding:20px;">
+          <div class="section-header">
+            <h3>Smart Energy Insights &amp; Saving Recommendations</h3>
+            <span class="pill pill-amber">Rule-Based Estimates</span>
+          </div>
+          <div id="recommendationsList" style="display:flex;flex-direction:column;gap:10px;"></div>
+        </div>
+      </section>
+
+      <!-- USAGE HISTORY -->
+      <section id="view-usage" class="view-section">
+        <div class="glass-panel" style="padding:20px;">
+          <div class="section-header">
+            <h3>Daily Usage &amp; Simulated Meter Readings</h3>
+            <span class="pill pill-cyan">SIMULATED DATA</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Date</th><th>Meter</th><th>Month</th><th>Units (kWh)</th><th>Peak Hour</th><th>Peak Load</th><th>Efficiency</th></tr></thead>
+              <tbody id="custDailyBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- BILLING -->
+      <section id="view-billing" class="view-section">
+        <div class="notice-banner">
+          <i class="fa-solid fa-circle-info" style="color:var(--warn-amber);"></i>
+          <span>Bills are calculated using configurable <strong>Demonstration Tariffs</strong> (not official BESCOM rates). You can pay unpaid bills or print/download receipts below.</span>
+        </div>
+        <div class="glass-panel" style="padding:20px;">
+          <div class="section-header"><h3>Billing History &amp; Payment Status</h3></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Bill No</th><th>Month</th><th>Units</th><th>Energy</th><th>Fixed + Tax</th><th>Total (INR)</th><th>Status</th><th>Due Date</th><th>Actions</th></tr></thead>
+              <tbody id="custBillsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ALERTS & NOTIFICATIONS -->
+      <section id="view-alerts" class="view-section">
+        <div class="grid-2">
+          <div class="glass-panel" style="padding:20px;">
+            <div class="section-header">
+              <h3>Notifications</h3>
+              <button class="btn btn-sm btn-neon" onclick="CustomerApp.markAllRead()">Mark All Read</button>
+            </div>
+            <div id="custNotificationsList" style="display:flex;flex-direction:column;gap:10px;"></div>
+          </div>
+          <div class="glass-panel" style="padding:20px;">
+            <div class="section-header"><h3>Theft &amp; Abnormal Usage Alerts</h3></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Detection Type</th><th>Diff (kWh)</th><th>Severity</th><th>Status</th><th>Date</th></tr></thead>
+                <tbody id="custAlertsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROFILE SETTINGS -->
+      <section id="view-profile" class="view-section">
+        <div class="glass-panel" style="padding:24px;max-width:700px;">
+          <div class="section-header"><h3>Profile &amp; Account Settings</h3></div>
+          <form class="form-grid" onsubmit="CustomerApp.saveProfile(event)">
+            <div class="form-field"><label>Full Name *</label><input class="input" id="profName" required></div>
+            <div class="form-field"><label>Phone</label><input class="input" id="profPhone"></div>
+            <div class="form-field full"><label>Service Address *</label><input class="input" id="profAddress" required></div>
+            <div class="form-field"><label>City</label><input class="input" id="profCity"></div>
+            <div class="form-field"><label>Pincode</label><input class="input" id="profPincode"></div>
+            <div class="form-field"><label>Current Password (only to change password)</label><input class="input" id="profCurPass" type="password"></div>
+            <div class="form-field"><label>New Password (optional)</label><input class="input" id="profNewPass" type="password"></div>
+            <div class="form-field full"><button type="submit" class="btn btn-primary">Save Profile Changes</button></div>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Pay Bill Modal -->
+  <div id="payModal" class="modal-backdrop">
+    <div class="modal-card" style="max-width:440px;">
+      <div class="section-header">
+        <h3>Pay Electricity Bill</h3>
+        <button class="icon-btn" onclick="document.getElementById('payModal').classList.remove('open')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form onsubmit="CustomerApp.confirmPay(event)" style="display:flex;flex-direction:column;gap:14px;">
+        <input type="hidden" id="payBillId">
+        <div id="paySummary" class="notice-banner"></div>
+        <div class="form-field">
+          <label>Payment Method</label>
+          <select id="payMethod">
+            <option value="UPI">UPI Instant Pay</option>
+            <option value="CARD">Debit / Credit Card</option>
+            <option value="NET_BANKING">Net Banking</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-neon">Confirm &amp; Generate Receipt</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="../assets/js/common.js"></script>
+  <script src="../assets/js/customer.js"></script>
+</body>
+</html>
